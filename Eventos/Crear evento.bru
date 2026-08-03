@@ -1,0 +1,27 @@
+meta {
+  name: Crear evento
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/event
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "title": "Concierto de Prueba 2",
+    "description": "Descripcion del evento de prueba",
+    "date": "2026-12-01T20:00:00",
+    "location": "Tegucigalpa, Honduras",
+    "price": 150.00,
+    "totalTickets": 200,
+    "categoryId": 1
+  }
+}

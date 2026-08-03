@@ -1,0 +1,26 @@
+meta {
+  name: Crear orden
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/orders/checkout
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "items": [
+      {
+        "eventId": 1,
+        "quantity": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Actualizar evento
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/event/1
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "title": "Concierto de Prueba Actualizado",
+    "description": "Descripcion actualizada 2",
+    "date": "2026-12-15T20:00:00",
+    "location": "San Pedro Sula, Honduras",
+    "price": 200.00,
+    "totalTickets": 300,
+    "categoryId": 1
+  }
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Crear intencion de pago
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/payments/create-intent
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "amount": 15000
+  }
+}
