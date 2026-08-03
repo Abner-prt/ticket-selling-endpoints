@@ -1,0 +1,24 @@
+meta {
+  name: Iniciar sesion
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "admin@ticketsystem.com",
+    "password": "Admin123"
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.data) {
+    bru.setEnvVar("token", res.body.data.accessToken);
+  }
+}

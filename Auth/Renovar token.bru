@@ -1,0 +1,18 @@
+meta {
+  name: Renovar token
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/auth/refresh-token
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "accessToken": "{{token}}",
+    "refreshToken": ""
+  }
+}

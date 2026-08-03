@@ -1,0 +1,21 @@
+meta {
+  name: Crear categoria
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/category
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "Nueva Categoria"
+  }
+}
